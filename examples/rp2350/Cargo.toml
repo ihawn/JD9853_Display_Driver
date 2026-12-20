@@ -1,0 +1,20 @@
+[package]
+name = "jd9853-rp2350-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+jd9853 = { path = "../.." }
+rp235x-hal = { version = "0.4", features = ["rt", "critical-section-impl"] }
+embedded-hal = "1.0"
+embedded-hal-bus = "0.3"
+embedded-graphics = "0.8"
+cortex-m-rt = "0.7"
+panic-halt = "1.0"
+fugit = "0.3"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"

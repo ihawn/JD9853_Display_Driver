@@ -1,0 +1,24 @@
+[package]
+name = "jd9853"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "no_std embedded-hal 1.0 driver for JD9853 SPI TFT display controllers (e.g. 2.01\" 240x296 IPS panels)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ihawn/JD9853_Display_Driver"
+readme = "README.md"
+keywords = ["embedded-hal", "display", "tft", "jd9853", "no-std"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[features]
+default = ["graphics"]
+# embedded-graphics DrawTarget implementation
+graphics = ["dep:embedded-graphics-core"]
+
+[dependencies]
+embedded-hal = "1.0"
+embedded-graphics-core = { version = "0.4", optional = true }
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11", default-features = false, features = ["eh1"] }
+embedded-graphics = "0.8"
