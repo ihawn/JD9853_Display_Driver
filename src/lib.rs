@@ -14,7 +14,7 @@
 //! let config = Config::default().orientation(Orientation::LandscapeFlipped);
 //! let mut display = Jd9853::new(spi_device, dc_pin, Some(rst_pin), config);
 //! display.init(&mut delay)?;
-//! display.clear(0x0000)?;                       // black (RGB565)
+//! display.fill_screen(0x0000)?;                    // black (RGB565)
 //! display.fill_rect(10, 10, 50, 20, 0xF800)?;   // red rectangle
 //! ```
 //!
@@ -298,7 +298,7 @@ where
             }
         }
         self.apply_orientation()?;
-        self.clear(0x0000)?;
+        self.fill_screen(0x0000)?;
         self.command(cmd::DISPON, &[])?;
         delay.delay_ms(20);
         Ok(())
@@ -426,7 +426,7 @@ where
     }
 
     /// Fill the whole screen with one RGB565 colour.
-    pub fn clear(&mut self, color: u16) -> Result<(), SPI, DC> {
+    pub fn fill_screen(&mut self, color: u16) -> Result<(), SPI, DC> {
         let (w, h) = (self.width(), self.height());
         self.fill_rect(0, 0, w, h, color)
     }

@@ -2,7 +2,7 @@
 //! SCK GP2, MOSI GP3, RES GP6, CS GP7, DC GP8. Draws colour bars, a frame
 //! and some text in landscape.
 //!
-//!     cargo run --release     # with the Pico in BOOTSEL mode and picotool installed
+//!     cargo run --release --bin demo# with the Pico in BOOTSEL mode and picotool installed
 #![no_std]
 #![no_main]
 

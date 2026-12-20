@@ -33,7 +33,7 @@ let config = Config::default().orientation(Orientation::Landscape);
 let mut display = Jd9853::new(spi, dc, Some(rst), config);
 display.init(&mut delay)?;
 
-display.clear(0x0000)?;                      // RGB565 black
+display.fill_screen(0x0000)?;                // RGB565 black
 display.fill_rect(10, 10, 100, 40, 0xF800)?; // red
 
 // stream a block of pixels
@@ -50,7 +50,7 @@ Circle::new(Point::new(120, 80), 60)
 No reset pin wired? Pass `None::<jd9853::NoResetPin>`.
 
 A complete Raspberry Pi Pico 2 (RP2350) example using `rp235x-hal` is in
-[`examples/rp2350`](examples/rp2350) (`cd examples/rp2350 && cargo run --release`).
+[`examples/rp2350`](examples/rp2350): `cargo run --release --bin demo` (colour bars + text, HuzBoy wiring) or `--bin flash_colors` (cycling full-screen colours with orientation markers, breadboard wiring DC GP7 / CS GP8).
 
 ## Wiring
 

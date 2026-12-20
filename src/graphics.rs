@@ -94,6 +94,6 @@ where
     }
 
     fn clear(&mut self, color: Self::Color) -> Result<(), Self::Error> {
-        Jd9853::clear(self, raw(color))
+        self.fill_screen(raw(color))
     }
 }
