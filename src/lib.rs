@@ -94,8 +94,8 @@ impl Orientation {
     ///
     /// The 2.01" 240x296 module's scan direction is mirrored relative to the
     /// usual MIPI default, so the unmirrored landscape mode is MV alone.
-    /// `Landscape` and `LandscapeFlipped` are verified on hardware; the
-    /// portrait values follow from them but have not been checked on a panel.
+    /// `Portrait`, `Landscape` and `LandscapeFlipped` are verified on
+    /// hardware; `PortraitFlipped` follows from them.
     pub const fn madctl(self) -> u8 {
         match self {
             Orientation::Portrait => 0x40,         // MX

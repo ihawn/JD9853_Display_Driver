@@ -50,7 +50,7 @@ Circle::new(Point::new(120, 80), 60)
 No reset pin wired? Pass `None::<jd9853::NoResetPin>`.
 
 A complete Raspberry Pi Pico 2 (RP2350) example using `rp235x-hal` is in
-[`examples/rp2350`](examples/rp2350): `cargo run --release --bin demo` (colour bars + text, HuzBoy wiring) or `--bin flash_colors` (cycling full-screen colours with orientation markers, breadboard wiring DC GP7 / CS GP8).
+[`examples/rp2350`](examples/rp2350): `cargo run --release --bin demo` (colour bars + text, HuzBoy wiring) or `--bin flash_colors` (cycling full-screen colours with orientation markers, breadboard wiring DC GP7 / CS GP8, 1 MHz with slow edges; USB serial logs each step and `b` reboots it into BOOTSEL for reflashing).
 
 ## Wiring
 
@@ -65,7 +65,17 @@ A complete Raspberry Pi Pico 2 (RP2350) example using `rp235x-hal` is in
 | RES | any GPIO, or tie high and use `NoResetPin` |
 | BL | backlight: 3.3 V, or a GPIO/PWM (not controlled by this driver) |
 
-SPI mode 0. The HuzBoy runs it at 41.7 MHz; start around 10-20 MHz on long wires.
+SPI mode 0. The HuzBoy (short soldered wires) runs it at 41.7 MHz.
+
+**Breadboards / long jumper wires:** ringing on SCK can double-clock the panel, which
+shows up as a lit backlight with no image. Use slow pin slew rate, 2 mA drive and a
+low clock (1 MHz is known good), as the `flash_colors` example does:
+
+```rust
+sck.set_slew_rate(OutputSlewRate::Slow);
+sck.set_drive_strength(OutputDriveStrength::TwoMilliAmps);
+// same for MOSI, DC, CS, RES; then init the SPI bus at 1.MHz()
+```
 
 ## Panel notes (2.01" 240x296 module)
 
@@ -74,9 +84,9 @@ SPI mode 0. The HuzBoy runs it at 41.7 MHz; start around 10-20 MHz on long wires
   the others if your panel shows nothing with `Minimal`.
 - **Colours:** BGR order, inversion off (the `Config` defaults).
 - **Orientation:** this module scans mirrored compared to most MIPI panels, so
-  unmirrored landscape is MADCTL `MV` alone. `Landscape` and `LandscapeFlipped` are
-  verified on hardware; the portrait values are derived from them and untested. If
-  your image comes out mirrored, override with `Config::madctl(..)`.
+  unmirrored landscape is MADCTL `MV` alone. `Portrait`, `Landscape` and
+  `LandscapeFlipped` are verified on hardware; `PortraitFlipped` is derived from them.
+  If your image comes out mirrored, override with `Config::madctl(..)`.
 - **Offsets:** the 296 visible rows sit in a 320-row frame memory, so flipped
   orientations start 24 lines in. That's applied automatically; override with
   `Config::offset(x, y)` if your panel differs.
